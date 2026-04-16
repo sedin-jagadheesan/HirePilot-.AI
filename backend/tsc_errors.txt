@@ -1,0 +1,62 @@
+﻿controllers/analyticsController.ts(146,7): error TS2322: Type 'string | string[]' is not assignable to type 'string | StringFilter<"Interview"> | undefined'.
+  Type 'string[]' is not assignable to type 'string | StringFilter<"Interview"> | undefined'.
+controllers/analyticsController.ts(165,9): error TS2322: Type 'string | string[]' is not assignable to type 'string | StringFilter<"Candidate"> | undefined'.
+  Type 'string[]' is not assignable to type 'string | StringFilter<"Candidate"> | undefined'.
+controllers/analyticsController.ts(172,11): error TS2322: Type 'string | string[]' is not assignable to type 'string | StringFilter<"Round"> | undefined'.
+  Type 'string[]' is not assignable to type 'string | StringFilter<"Round"> | undefined'.
+controllers/analyticsController.ts(186,11): error TS2322: Type 'string | string[]' is not assignable to type 'string | StringFilter<"Candidate"> | undefined'.
+  Type 'string[]' is not assignable to type 'string | StringFilter<"Candidate"> | undefined'.
+controllers/analyticsController.ts(211,41): error TS2339: Property 'rounds' does not exist on type '{ status: InterviewStatus; id: string; createdAt: Date; name: string; createdBy: string; template: string; settings: JsonValue; }'.
+controllers/analyticsController.ts(211,53): error TS7006: Parameter 'round' implicitly has an 'any' type.
+controllers/analyticsController.ts(223,22): error TS2551: Property 'round' does not exist on type '{ id: string; createdAt: Date; candidateId: string; roundId: string; score: number; transcript: string; behaviorData: JsonValue; evaluationData: JsonValue; }'. Did you mean 'roundId'?
+controllers/analyticsController.ts(224,28): error TS2551: Property 'candidate' does not exist on type '{ id: string; createdAt: Date; candidateId: string; roundId: string; score: number; transcript: string; behaviorData: JsonValue; evaluationData: JsonValue; }'. Did you mean 'candidateId'?
+controllers/analyticsController.ts(236,33): error TS2339: Property 'rounds' does not exist on type '{ status: InterviewStatus; id: string; createdAt: Date; name: string; createdBy: string; template: string; settings: JsonValue; }'.
+controllers/analyticsController.ts(236,45): error TS7006: Parameter 'round' implicitly has an 'any' type.
+controllers/analyticsController.ts(293,7): error TS2322: Type 'string | string[]' is not assignable to type 'string | StringFilter<"Candidate"> | undefined'.
+  Type 'string[]' is not assignable to type 'string | StringFilter<"Candidate"> | undefined'.
+controllers/analyticsController.ts(315,32): error TS2339: Property 'results' does not exist on type '{ status: CandidateStatus; id: string; email: string; createdAt: Date; deletedAt: Date | null; interviewId: string; otpToken: string | null; otpExpiresAt: Date | null; ... 12 more ...; updatedAt: Date; }'.
+controllers/analyticsController.ts(315,45): error TS7006: Parameter 'result' implicitly has an 'any' type.
+controllers/analyticsController.ts(328,32): error TS2551: Property 'interview' does not exist on type '{ status: CandidateStatus; id: string; email: string; createdAt: Date; deletedAt: Date | null; interviewId: string; otpToken: string | null; otpExpiresAt: Date | null; ... 12 more ...; updatedAt: Date; }'. Did you mean 'interviewId'?
+controllers/analyticsController.ts(331,45): error TS7006: Parameter 'item' implicitly has an 'any' type.
+controllers/analyticsController.ts(332,51): error TS7006: Parameter 'item' implicitly has an 'any' type.
+controllers/analyticsController.ts(333,46): error TS7006: Parameter 'item' implicitly has an 'any' type.
+controllers/analyticsController.ts(334,48): error TS7006: Parameter 'item' implicitly has an 'any' type.
+controllers/candidateController.ts(218,55): error TS2345: Argument of type 'string | string[]' is not assignable to parameter of type 'string'.
+  Type 'string[]' is not assignable to type 'string'.
+controllers/candidateController.ts(245,7): error TS2322: Type 'string | string[]' is not assignable to type 'string | StringFilter<"Candidate"> | undefined'.
+  Type 'string[]' is not assignable to type 'string | StringFilter<"Candidate"> | undefined'.
+controllers/interviewController.ts(64,7): error TS2322: Type 'string | string[]' is not assignable to type 'string | StringFilter<"Interview"> | undefined'.
+  Type 'string[]' is not assignable to type 'string | StringFilter<"Interview"> | undefined'.
+controllers/interviewController.ts(106,7): error TS2322: Type 'string | string[]' is not assignable to type 'string | StringFilter<"Interview"> | undefined'.
+  Type 'string[]' is not assignable to type 'string | StringFilter<"Interview"> | undefined'.
+controllers/interviewController.ts(160,35): error TS7006: Parameter 'round' implicitly has an 'any' type.
+controllers/interviewController.ts(185,40): error TS7006: Parameter 'question' implicitly has an 'any' type.
+controllers/proctoringController.ts(84,7): error TS2322: Type 'string | string[]' is not assignable to type 'string | StringFilter<"Interview"> | undefined'.
+  Type 'string[]' is not assignable to type 'string | StringFilter<"Interview"> | undefined'.
+controllers/proctoringController.ts(95,7): error TS2322: Type 'string | string[]' is not assignable to type 'string | StringFilter<"Candidate"> | undefined'.
+  Type 'string[]' is not assignable to type 'string | StringFilter<"Candidate"> | undefined'.
+controllers/resultController.ts(99,96): error TS2345: Argument of type '"IN_PROGRESS" | "COMPLETED" | "REJECTED"' is not assignable to parameter of type '"COMPLETED" | "REJECTED" | "SELECTED"'.
+  Type '"IN_PROGRESS"' is not assignable to type '"COMPLETED" | "REJECTED" | "SELECTED"'.
+controllers/resultController.ts(247,7): error TS2322: Type 'string | string[]' is not assignable to type 'string | StringFilter<"Interview"> | undefined'.
+  Type 'string[]' is not assignable to type 'string | StringFilter<"Interview"> | undefined'.
+controllers/resultController.ts(259,9): error TS2322: Type 'string | string[]' is not assignable to type 'string | StringFilter<"Round"> | undefined'.
+  Type 'string[]' is not assignable to type 'string | StringFilter<"Round"> | undefined'.
+controllers/resultController.ts(292,7): error TS2322: Type 'string | string[]' is not assignable to type 'string | StringFilter<"Candidate"> | undefined'.
+  Type 'string[]' is not assignable to type 'string | StringFilter<"Candidate"> | undefined'.
+controllers/workflowController.ts(80,14): error TS2322: Type 'string | string[]' is not assignable to type 'string | undefined'.
+  Type 'string[]' is not assignable to type 'string'.
+controllers/workflowController.ts(86,52): error TS2551: Property 'interview' does not exist on type '{ id: string; createdAt: Date; interviewId: string; roundId: string | null; operator: WorkflowOperator; threshold: number; action: WorkflowAction; priority: number; conditionField: WorkflowConditionField; }'. Did you mean 'interviewId'?
+controllers/workflowController.ts(108,14): error TS2322: Type 'string | string[]' is not assignable to type 'string | undefined'.
+  Type 'string[]' is not assignable to type 'string'.
+controllers/workflowController.ts(114,52): error TS2551: Property 'interview' does not exist on type '{ id: string; createdAt: Date; interviewId: string; roundId: string | null; operator: WorkflowOperator; threshold: number; action: WorkflowAction; priority: number; conditionField: WorkflowConditionField; }'. Did you mean 'interviewId'?
+middleware/auth.ts(15,14): error TS2769: No overload matches this call.
+  Overload 1 of 5, '(payload: string | object | Buffer<ArrayBufferLike>, secretOrPrivateKey: null, options?: (SignOptions & { algorithm: "none"; }) | undefined): string', gave the following error.
+    Argument of type 'string' is not assignable to parameter of type 'null'.
+  Overload 2 of 5, '(payload: string | object | Buffer<ArrayBufferLike>, secretOrPrivateKey: Buffer<ArrayBufferLike> | Secret | PrivateKeyInput | JsonWebKeyInput, options?: SignOptions | undefined): string', gave the following error.
+    Type 'string' is not assignable to type 'number | StringValue | undefined'.
+  Overload 3 of 5, '(payload: string | object | Buffer<ArrayBufferLike>, secretOrPrivateKey: Buffer<ArrayBufferLike> | Secret | PrivateKeyInput | JsonWebKeyInput, callback: SignCallback): void', gave the following error.
+    Object literal may only specify known properties, and 'expiresIn' does not exist in type 'SignCallback'.
+services/notificationService.ts(10,97): error TS2345: Argument of type 'CandidateStatus' is not assignable to parameter of type '"COMPLETED" | "REJECTED" | "SELECTED"'.
+  Type '"INVITED"' is not assignable to type '"COMPLETED" | "REJECTED" | "SELECTED"'.
+services/workflowEngine.ts(128,96): error TS2345: Argument of type 'CandidateStatus' is not assignable to parameter of type '"COMPLETED" | "REJECTED" | "SELECTED"'.
+  Type '"INVITED"' is not assignable to type '"COMPLETED" | "REJECTED" | "SELECTED"'.

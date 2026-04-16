@@ -1,0 +1,84 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 38 33% 98%;
+  --foreground: 224 39% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 224 39% 11%;
+  --primary: 203 88% 53%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 24 95% 53%;
+  --secondary-foreground: 24 100% 98%;
+  --muted: 210 24% 96%;
+  --muted-foreground: 215 16% 40%;
+  --accent: 173 80% 40%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 210 25% 88%;
+  --input: 210 25% 92%;
+  --ring: 203 88% 53%;
+}
+
+.dark {
+  --background: 222 47% 9%;
+  --foreground: 210 40% 98%;
+  --card: 222 47% 12%;
+  --card-foreground: 210 40% 98%;
+  --primary: 203 88% 61%;
+  --primary-foreground: 222 47% 12%;
+  --secondary: 24 95% 59%;
+  --secondary-foreground: 24 100% 10%;
+  --muted: 217 33% 17%;
+  --muted-foreground: 215 20% 72%;
+  --accent: 173 80% 46%;
+  --accent-foreground: 173 100% 10%;
+  --destructive: 0 72% 58%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 217 33% 22%;
+  --input: 217 33% 22%;
+  --ring: 203 88% 61%;
+}
+
+html,
+body,
+#__next {
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(14, 165, 233, 0.12), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(249, 115, 22, 0.15), transparent 25%),
+    hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: "Manrope", system-ui, sans-serif;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.5);
+  border-radius: 999px;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+}
+
+.dark .glass-card {
+  background: rgba(15, 23, 42, 0.72);
+}
+

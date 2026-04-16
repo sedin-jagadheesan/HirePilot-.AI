@@ -1,0 +1,247 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  HR
+}
+
+enum InterviewStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+enum RoundType {
+  RESUME
+  DSA
+  CODING
+  SQL
+  TECHNICAL
+  HR
+  BEHAVIORAL
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum QuestionType {
+  TEXT
+  MULTIPLE_CHOICE
+  CODING
+  SQL
+  VOICE
+}
+
+enum CandidateStatus {
+  INVITED
+  OTP_PENDING
+  VERIFIED
+  IN_PROGRESS
+  COMPLETED
+  REJECTED
+  SELECTED
+  TERMINATED
+}
+
+enum InviteStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+enum ViolationType {
+  TAB_SWITCH
+  FACE_NOT_VISIBLE
+  MULTIPLE_FACES
+  WINDOW_BLUR
+  TIMEOUT
+  LOW_SCORE
+}
+
+enum ProctoringEventType {
+  TAB_SWITCH
+  FACE_NOT_VISIBLE
+  MULTIPLE_FACES
+  WINDOW_BLUR
+}
+
+enum Severity {
+  WARNING
+  CRITICAL
+}
+
+enum WorkflowConditionField {
+  ROUND_SCORE
+  COMMUNICATION_SCORE
+  BEHAVIOR_SCORE
+  ENGAGEMENT_SCORE
+  FINAL_SCORE
+}
+
+enum WorkflowOperator {
+  GT
+  GTE
+  LT
+  LTE
+  EQ
+}
+
+enum WorkflowAction {
+  PROGRESS
+  REJECT
+  SELECT
+  SHORTLIST
+}
+
+model User {
+  id             String      @id @default(cuid())
+  email          String      @unique
+  role           UserRole    @default(HR)
+  hashedPassword String      @map("hashed_password")
+  createdAt      DateTime    @default(now()) @map("created_at")
+  interviews     Interview[] @relation("InterviewCreator")
+
+  @@map("Users")
+}
+
+model Interview {
+  id            String          @id @default(cuid())
+  name          String
+  createdBy     String          @map("created_by")
+  template      String
+  status        InterviewStatus @default(DRAFT)
+  settings      Json
+  createdAt     DateTime        @default(now()) @map("created_at")
+  creator       User            @relation("InterviewCreator", fields: [createdBy], references: [id], onDelete: Cascade)
+  rounds        Round[]
+  candidates    Candidate[]
+  workflowRules WorkflowRule[]
+
+  @@map("Interviews")
+}
+
+model Round {
+  id           String       @id @default(cuid())
+  interviewId  String       @map("interview_id")
+  name         String
+  type         RoundType
+  difficulty   Difficulty
+  timeLimit    Int          @map("time_limit")
+  passingScore Int          @map("passing_score")
+  order        Int
+  interview    Interview    @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+  questions    Question[]
+  results      Result[]
+  workflowRules WorkflowRule[]
+
+  @@unique([interviewId, order])
+  @@map("Rounds")
+}
+
+model Question {
+  id            String       @id @default(cuid())
+  roundId        String       @map("round_id")
+  text           String
+  type           QuestionType
+  correctAnswer  String?      @map("correct_answer")
+  aiGenerated    Boolean      @default(false) @map("ai_generated")
+  round          Round        @relation(fields: [roundId], references: [id], onDelete: Cascade)
+
+  @@map("Questions")
+}
+
+model Candidate {
+  id               String          @id @default(cuid())
+  email            String
+  interviewId      String          @map("interview_id")
+  status           CandidateStatus @default(INVITED)
+  otpToken         String?         @map("otp_token")
+  otpExpiresAt     DateTime?       @map("otp_expires_at")
+  otpVerifiedAt    DateTime?       @map("otp_verified_at")
+  linkToken        String?         @unique @map("link_token")
+  linkExpiresAt    DateTime?       @map("link_expires_at")
+  linkConsumedAt   DateTime?       @map("link_consumed_at")
+  sessionBinding   String?         @map("session_binding")
+  currentRoundOrder Int            @default(1) @map("current_round_order")
+  inviteStatus     InviteStatus    @default(PENDING) @map("invite_status")
+  inviteError      String?         @map("invite_error")
+  lastInvitedAt    DateTime?       @map("last_invited_at")
+  consentGivenAt   DateTime?       @map("consent_given_at")
+  statusReason     String?         @map("status_reason")
+  metadata         Json            @default("{}")
+  createdAt        DateTime        @default(now()) @map("created_at")
+  updatedAt        DateTime        @updatedAt @map("updated_at")
+  deletedAt        DateTime?       @map("deleted_at")
+  interview        Interview       @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+  results          Result[]
+  proctoringEvents ProctoringEvent[]
+
+  @@unique([email, interviewId])
+  @@map("Candidates")
+}
+
+model Result {
+  id             String      @id @default(cuid())
+  candidateId    String      @map("candidate_id")
+  roundId        String      @map("round_id")
+  score          Int
+  transcript     String
+  behaviorData   Json        @map("behavior_data")
+  evaluationData Json        @default("{}") @map("evaluation_data")
+  createdAt      DateTime    @default(now()) @map("created_at")
+  candidate      Candidate   @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  round          Round       @relation(fields: [roundId], references: [id], onDelete: Cascade)
+  violations     Violation[]
+
+  @@unique([candidateId, roundId])
+  @@map("Results")
+}
+
+model Violation {
+  id        String        @id @default(cuid())
+  resultId   String        @map("result_id")
+  type      ViolationType
+  count     Int           @default(1)
+  timestamp DateTime      @default(now())
+  result    Result        @relation(fields: [resultId], references: [id], onDelete: Cascade)
+
+  @@map("Violations")
+}
+
+model ProctoringEvent {
+  id         String             @id @default(cuid())
+  candidateId String             @map("candidate_id")
+  eventType  ProctoringEventType @map("event_type")
+  severity   Severity
+  timestamp  DateTime           @default(now())
+  candidate  Candidate          @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@map("ProctoringEvents")
+}
+
+model WorkflowRule {
+  id             String                 @id @default(cuid())
+  interviewId    String                 @map("interview_id")
+  roundId        String?                @map("round_id")
+  conditionField WorkflowConditionField @map("condition_field")
+  operator       WorkflowOperator
+  threshold      Float
+  action         WorkflowAction
+  priority       Int                    @default(0)
+  createdAt      DateTime               @default(now()) @map("created_at")
+  interview      Interview              @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+  round          Round?                 @relation(fields: [roundId], references: [id], onDelete: SetNull)
+
+  @@map("WorkflowRules")
+}
+
