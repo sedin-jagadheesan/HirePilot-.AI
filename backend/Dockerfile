@@ -1,4 +1,7 @@
-FROM node:20-alpine
+FROM node:20-slim
+
+# Install OpenSSL (for Prisma) and wget (for the docker healthcheck)
+RUN apt-get update -y && apt-get install -y openssl wget curl
 
 WORKDIR /app
 
@@ -12,5 +15,4 @@ RUN npm run build
 
 EXPOSE 8080
 
-CMD ["npm", "run", "start"]
-
+CMD ["sh", "-c", "npm run prisma:migrate && npm run start"]

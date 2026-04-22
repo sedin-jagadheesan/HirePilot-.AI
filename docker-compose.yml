@@ -3,7 +3,6 @@ version: "3.9"
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: ai-hiring-postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB: ai_hiring
@@ -13,23 +12,26 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    networks:
+      - app-network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d ai_hiring"]
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d ai_hiring" ]
       interval: 10s
       timeout: 5s
       retries: 5
 
   redis:
     image: redis:7-alpine
-    container_name: ai-hiring-redis
     restart: unless-stopped
+    command: [ "redis-server", "--appendonly", "yes" ]
     ports:
       - "6379:6379"
-    command: ["redis-server", "--appendonly", "yes"]
     volumes:
       - redis_data:/data
+    networks:
+      - app-network
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: [ "CMD", "redis-cli", "ping" ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -38,7 +40,6 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: ai-hiring-backend
     restart: unless-stopped
     env_file:
       - .env
@@ -49,11 +50,10 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-    volumes:
-      - ./backend:/app
-      - /app/node_modules
+    networks:
+      - app-network
     healthcheck:
-      test: ["CMD-SHELL", "wget --quiet --tries=1 --spider http://localhost:8080/health || exit 1"]
+      test: [ "CMD", "curl", "-f", "http://localhost:8080/health" ]
       interval: 15s
       timeout: 5s
       retries: 10
@@ -62,7 +62,6 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: ai-hiring-frontend
     restart: unless-stopped
     env_file:
       - .env
@@ -71,11 +70,13 @@ services:
     depends_on:
       backend:
         condition: service_healthy
-    volumes:
-      - ./frontend:/app
-      - /app/node_modules
+    networks:
+      - app-network
 
 volumes:
   postgres_data:
   redis_data:
 
+
+networks:
+  app-network:
